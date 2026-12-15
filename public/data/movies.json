@@ -1,0 +1,12 @@
+[
+  { "id": "1", "title": "Avengers: Doomsday", "year": 2026, "genre": "Action", "director": "Anthony and Joe Russo", "posterUrl": "images/doomsday.png", "rating": 0, "watched": false, "notes": "Releases Dec 18, 2026" },
+  { "id": "2", "title": "Spider-Man: Brand New Day", "year": 2026, "genre": "Action", "director": "Destin Daniel Cretton", "posterUrl": "images/spider-man.png", "rating": 7.5, "watched": true },
+  { "id": "3", "title": "How to Train Your Dragon", "year": 2010, "genre": "Animation", "director": "Dean DeBlois, Chris Sanders", "posterUrl": "images/how-to-train-your-dragon.png", "rating": 8.1, "watched": true },
+  { "id": "4", "title": "Avengers: Endgame", "year": 2019, "genre": "Action", "director": "Anthony and Joe Russo", "posterUrl": "images/endgame.png", "rating": 8.4, "watched": true },
+  { "id": "5", "title": "Captain America: The Winter Soldier", "year": 2014, "genre": "Action", "director": "Anthony and Joe Russo", "posterUrl": "images/winter-soldier.png", "rating": 7.8, "watched": true },
+  { "id": "6", "title": "Captain America: The First Avenger", "year": 2011, "genre": "Action", "director": "Joe Johnston", "posterUrl": "images/the-first-avenger.png", "rating": 6.9, "watched": true },
+  { "id": "7", "title": "How to Train Your Dragon 2", "year": 2014, "genre": "Animation", "director": "Dean DeBlois", "posterUrl": "images/how-to-train-your-dragon-2.png", "rating": 7.8, "watched": true },
+  { "id": "8", "title": "Avengers: Infinity War", "year": 2018, "genre": "Action", "director": "Anthony and Joe Russo", "posterUrl": "images/infinity-war.png", "rating": 8.4, "watched": true },
+  { "id": "9", "title": "Rocky", "year": 1976, "genre": "Drama", "director": "John G. Avildsen", "posterUrl": "images/rocky.png", "rating": 8.1, "watched": true },
+  { "id": "10", "title": "Doctor Strange in the Multiverse of Madness", "year": 2022, "genre": "Fantasy", "director": "Sam Raimi", "posterUrl": "images/multiverse-of-madness.png", "rating": 6.9, "watched": true }
+]
