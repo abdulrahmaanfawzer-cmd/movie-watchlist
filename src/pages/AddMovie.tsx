@@ -77,7 +77,7 @@ function AddMovie() {
           {errors.rating && <p role="alert">{errors.rating}</p>}
         </div>
 
-        <button type="submit" disabled={Object.keys(errors).length > 0 && Object.values(errors).some(Boolean)}>
+        <button type="submit">
           Add Movie
         </button>
       </form>

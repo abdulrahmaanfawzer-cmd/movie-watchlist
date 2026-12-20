@@ -18,7 +18,7 @@ function Home() {
       <h1>Movie Watchlist</h1>
       <div className="movie-grid">
         {movies.map((movie) => (
-          <Link key={movie.id} to={`/movie/${movie.id}`}>
+          <Link key={movie.id} to={`/movie/${movie.id}`} className="movie-link">
             <MovieCard movie={movie} />
           </Link>
         ))}

@@ -18,14 +18,15 @@ export const useMovieStore = create<MovieState>((set, get) => ({
   error: null,
 
   fetchMovies: async () => {
-    set({ loading: true, error: null });
-    try {
-      const movies = await getMovies();
-      set({ movies, loading: false });
-    } catch {
-      set({ error: "Failed to load movies.", loading: false });
-    }
-  },
+  if (get().movies.length > 0) return; // don't overwrite existing/edited data
+  set({ loading: true, error: null });
+  try {
+    const movies = await getMovies();
+    set({ movies, loading: false });
+  } catch {
+    set({ error: "Failed to load movies.", loading: false });
+  }
+},
 
   createMovie: async (movieData) => {
     try {

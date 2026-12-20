@@ -1,10 +1,31 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
 
 function Layout() {
+  const { isAuthenticated, username, logout } = useAuthStore();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <div>
       <nav>
-        <Link to="/">Home</Link> | <Link to="/login">Login</Link> | <Link to="/add">Add Movie</Link>
+        <Link to="/">Home</Link>
+        {" | "}
+        {isAuthenticated ? (
+          <>
+            <Link to="/add">Add Movie</Link>
+            {" | "}
+            <span>Logged in as {username}</span>
+            {" "}
+            <button onClick={handleLogout}>Logout</button>
+          </>
+        ) : (
+          <Link to="/login">Login</Link>
+        )}
       </nav>
       <main>
         <Outlet />
