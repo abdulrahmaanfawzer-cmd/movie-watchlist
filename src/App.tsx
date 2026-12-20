@@ -1,27 +1,28 @@
-import { useEffect } from "react";
-import { useMovieStore } from "./store/movieStore";
-import MovieCard from "./components/MovieCard";
+import { HashRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/layout";
+import Home from "./pages/Home";
+import MovieDetail from "./pages/MovieDetail";
+import Login from "./pages/Login";
+import AddMovie from "./pages/AddMovie";
+import NotFound from "./pages/NotFound";
+import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 
 function App() {
-  const { movies, loading, error, fetchMovies } = useMovieStore();
-
-  useEffect(() => {
-    fetchMovies();
-  }, [fetchMovies]);
-
-  if (loading) return <p>Loading movies...</p>;
-  if (error) return <p>{error}</p>;
-
   return (
-    <div>
-      <h1>Movie Watchlist</h1>
-      <div className="movie-grid">
-        {movies.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} />
-        ))}
-      </div>
-    </div>
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="movie/:id" element={<MovieDetail />} />
+          <Route path="login" element={<Login />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="add" element={<AddMovie />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
 }
 
