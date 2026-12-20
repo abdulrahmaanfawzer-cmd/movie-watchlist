@@ -1,5 +1,5 @@
 import { HashRouter, Routes, Route } from "react-router-dom";
-import Layout from "./components/layout";
+import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import MovieDetail from "./pages/MovieDetail";
 import Login from "./pages/Login";
