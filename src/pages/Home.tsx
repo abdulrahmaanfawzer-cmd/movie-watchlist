@@ -1,29 +1,41 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { useMovieStore } from "../store/movieStore";
 import MovieCard from "../components/MovieCard";
+import { Link } from "react-router-dom";
 
 function Home() {
-  const { movies, loading, error, fetchMovies } = useMovieStore();
+  const movies = useMovieStore((state) => state.movies);
+  const loading = useMovieStore((state) => state.loading);
+  const error = useMovieStore((state) => state.error);
+  const fetchMovies = useMovieStore((state) => state.fetchMovies);
 
   useEffect(() => {
-    fetchMovies();
+    void fetchMovies();
   }, [fetchMovies]);
 
-  if (loading) return <p>Loading movies...</p>;
-  if (error) return <p>{error}</p>;
-
   return (
-    <div>
-      <h1>Movie Watchlist</h1>
-      <div className="movie-grid">
-        {movies.map((movie) => (
-          <Link key={movie.id} to={`/movie/${movie.id}`} className="movie-link">
-            <MovieCard movie={movie} />
-          </Link>
-        ))}
-      </div>
-    </div>
+    <section aria-labelledby="home-heading">
+      <h1 id="home-heading">Movie Watchlist</h1>
+
+      {loading && <p role="status">Loading movies...</p>}
+      {error && <p role="alert">{error}</p>}
+
+      {!loading && !error && movies.length === 0 && (
+        <p>No movies found.</p>
+      )}
+
+      {!loading && !error && movies.length > 0 && (
+        <ul className="movie-grid">
+          {movies.map((movie) => (
+            <li key={movie.id}>
+              <Link to={`/movie/${movie.id}`} className="movie-link">
+                <MovieCard movie={movie} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 
