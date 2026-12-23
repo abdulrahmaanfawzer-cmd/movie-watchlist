@@ -5,9 +5,11 @@ interface MovieCardProps {
 }
 
 function MovieCard({ movie }: MovieCardProps) {
-  const posterSrc = movie.posterUrl
-    ? `${import.meta.env.BASE_URL}${movie.posterUrl}`
-    : "";
+  const posterSrc = movie.posterUrl.startsWith("data:")
+    ? movie.posterUrl
+    : movie.posterUrl
+      ? `${import.meta.env.BASE_URL}${movie.posterUrl}`
+      : "";
 
   return (
     <div className="movie-card">

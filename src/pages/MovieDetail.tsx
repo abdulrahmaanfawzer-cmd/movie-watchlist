@@ -160,12 +160,16 @@ function MovieDetail() {
       <h1>{movie.title}</h1>
 
       {movie.posterUrl && (
-        <img
-          className="movie-detail-poster"
-          src={`${import.meta.env.BASE_URL}${movie.posterUrl}`}
-          alt={`${movie.title} poster`}
-        />
-      )}
+  <img
+    className="movie-detail-poster"
+    src={
+      movie.posterUrl.startsWith("data:")
+        ? movie.posterUrl
+        : `${import.meta.env.BASE_URL}${movie.posterUrl}`
+    }
+    alt={`${movie.title} poster`}
+  />
+)}
 
       <p>{movie.year} · {movie.genre}</p>
       <p>Director: {movie.director}</p>

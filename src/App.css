@@ -110,6 +110,14 @@ button.app-button--secondary:hover {
   background: #555;
 }
 
+.poster-preview {
+  width: min(100%, 12rem);
+  aspect-ratio: 2 / 3;
+  margin-top: 0.75rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
 .movie-card-poster-placeholder {
   display: grid;
   place-items: center;
