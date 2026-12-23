@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import AppButton from "./AppButton";
 import { useAuthStore } from "../store/authStore";
 
 function Layout() {
@@ -43,9 +44,9 @@ function Layout() {
 
               <span className="account-name">Logged in as {username}</span>
 
-              <button type="button" onClick={handleLogout}>
+              <AppButton type="button" variant="secondary" onClick={handleLogout}>
                 Logout
-              </button>
+              </AppButton>
             </>
           ) : (
             <Link

@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import AppButton from "../components/AppButton";
+import TextField from "../components/TextField";
 import { useMovieStore } from "../store/movieStore";
 
 function MovieDetail() {
@@ -85,88 +87,48 @@ function MovieDetail() {
         <h1>Edit {movie.title}</h1>
 
         <form onSubmit={handleUpdate} noValidate>
-          <div>
-            <label htmlFor="edit-title">Title</label>
-            <input
-              id="edit-title"
-              autoFocus
-              value={title}
-              onChange={(event) => setTitle(event.target.value)}
-              required
-              aria-invalid={Boolean(errors.title)}
-              aria-describedby={
-                errors.title ? "edit-title-error" : undefined
-              }
-            />
-            {errors.title && (
-              <p id="edit-title-error" role="alert">
-                {errors.title}
-              </p>
-            )}
-          </div>
+          <TextField
+            id="edit-title"
+            label="Title"
+            autoFocus
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            error={errors.title}
+            required
+          />
 
-          <div>
-            <label htmlFor="edit-year">Year</label>
-            <input
-              id="edit-year"
-              type="number"
-              min="1888"
-              max="2100"
-              value={year}
-              onChange={(event) => setYear(event.target.value)}
-              required
-              aria-invalid={Boolean(errors.year)}
-              aria-describedby={
-                errors.year ? "edit-year-error" : undefined
-              }
-            />
-            {errors.year && (
-              <p id="edit-year-error" role="alert">
-                {errors.year}
-              </p>
-            )}
-          </div>
+          <TextField
+            id="edit-year"
+            label="Year"
+            type="number"
+            min="1888"
+            max="2100"
+            value={year}
+            onChange={(event) => setYear(event.target.value)}
+            error={errors.year}
+            required
+          />
 
-          <div>
-            <label htmlFor="edit-genre">Genre</label>
-            <input
-              id="edit-genre"
-              value={genre}
-              onChange={(event) => setGenre(event.target.value)}
-              required
-              aria-invalid={Boolean(errors.genre)}
-              aria-describedby={
-                errors.genre ? "edit-genre-error" : undefined
-              }
-            />
-            {errors.genre && (
-              <p id="edit-genre-error" role="alert">
-                {errors.genre}
-              </p>
-            )}
-          </div>
+          <TextField
+            id="edit-genre"
+            label="Genre"
+            value={genre}
+            onChange={(event) => setGenre(event.target.value)}
+            error={errors.genre}
+            required
+          />
 
-          <div>
-            <label htmlFor="edit-rating">Rating (0–10)</label>
-            <input
-              id="edit-rating"
-              type="number"
-              min="0"
-              max="10"
-              step="0.1"
-              value={rating}
-              onChange={(event) => setRating(event.target.value)}
-              aria-invalid={Boolean(errors.rating)}
-              aria-describedby={
-                errors.rating ? "edit-rating-error" : undefined
-              }
-            />
-            {errors.rating && (
-              <p id="edit-rating-error" role="alert">
-                {errors.rating}
-              </p>
-            )}
-          </div>
+          <TextField
+            id="edit-rating"
+            label="Rating (0–10)"
+            type="number"
+            min="0"
+            max="10"
+            step="0.1"
+            value={rating}
+            onChange={(event) => setRating(event.target.value)}
+            error={errors.rating}
+          />
 
           <div>
             <label>
@@ -179,10 +141,14 @@ function MovieDetail() {
             </label>
           </div>
 
-          <button type="submit">Save Changes</button>
-          <button type="button" onClick={() => setIsEditing(false)}>
+          <AppButton type="submit">Save Changes</AppButton>
+          <AppButton
+            type="button"
+            variant="secondary"
+            onClick={() => setIsEditing(false)}
+          >
             Cancel
-          </button>
+          </AppButton>
         </form>
       </div>
     );
@@ -208,12 +174,16 @@ function MovieDetail() {
       {movie.notes && <p>Notes: {movie.notes}</p>}
 
       <div className="page-actions">
-        <button type="button" onClick={() => setIsEditing(true)}>
+        <AppButton type="button" onClick={() => setIsEditing(true)}>
           Edit
-        </button>
-        <button type="button" onClick={handleDelete}>
+        </AppButton>
+        <AppButton
+          type="button"
+          variant="secondary"
+          onClick={handleDelete}
+        >
           Delete
-        </button>
+        </AppButton>
       </div>
     </div>
   );

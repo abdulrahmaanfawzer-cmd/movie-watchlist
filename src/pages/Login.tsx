@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import AppButton from "../components/AppButton";
+import TextField from "../components/TextField";
 import { useAuthStore } from "../store/authStore";
 
 function Login() {
@@ -47,48 +49,28 @@ function Login() {
       </p>
 
       <form onSubmit={handleSubmit} noValidate>
-        <div>
-          <label htmlFor="username">Username</label>
-          <input
-            id="username"
-            autoComplete="username"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            required
-            aria-invalid={Boolean(errors.username)}
-            aria-describedby={
-              errors.username ? "username-error" : undefined
-            }
-          />
-          {errors.username && (
-            <p id="username-error" role="alert">
-              {errors.username}
-            </p>
-          )}
-        </div>
+        <TextField
+          id="username"
+          label="Username"
+          autoComplete="username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+          error={errors.username}
+          required
+        />
 
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            aria-invalid={Boolean(errors.password)}
-            aria-describedby={
-              errors.password ? "password-error" : undefined
-            }
-          />
-          {errors.password && (
-            <p id="password-error" role="alert">
-              {errors.password}
-            </p>
-          )}
-        </div>
+        <TextField
+          id="password"
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          error={errors.password}
+          required
+        />
 
-        <button type="submit">Log In</button>
+        <AppButton type="submit">Log In</AppButton>
       </form>
     </div>
   );

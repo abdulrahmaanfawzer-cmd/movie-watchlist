@@ -5,12 +5,20 @@ interface MovieCardProps {
 }
 
 function MovieCard({ movie }: MovieCardProps) {
+  const posterSrc = movie.posterUrl
+    ? `${import.meta.env.BASE_URL}${movie.posterUrl}`
+    : "";
+
   return (
     <div className="movie-card">
-      <img
-        src={`${import.meta.env.BASE_URL}${movie.posterUrl}`}
-        alt={`${movie.title} poster`}
-      />
+      {posterSrc ? (
+        <img src={posterSrc} alt={`${movie.title} poster`} />
+      ) : (
+        <div className="movie-card-poster-placeholder">
+          Poster unavailable
+        </div>
+      )}
+
       <h3>{movie.title}</h3>
       <p>{movie.year} · {movie.genre}</p>
       <p>Rating: {movie.rating}</p>

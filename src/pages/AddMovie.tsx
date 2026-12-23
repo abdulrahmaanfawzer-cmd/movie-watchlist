@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import AppButton from "../components/AppButton";
+import TextField from "../components/TextField";
 import { useMovieStore } from "../store/movieStore";
 
 function AddMovie() {
@@ -10,6 +12,7 @@ function AddMovie() {
   const [year, setYear] = useState("");
   const [genre, setGenre] = useState("");
   const [director, setDirector] = useState("");
+  const [posterUrl, setPosterUrl] = useState("");
   const [rating, setRating] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -39,16 +42,14 @@ function AddMovie() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
-    if (!validate()) {
-      return;
-    }
+    if (!validate()) return;
 
     await createMovie({
       title: title.trim(),
       year: Number(year),
       genre: genre.trim(),
       director: director.trim(),
-      posterUrl: "",
+      posterUrl: posterUrl.trim(),
       rating: rating ? Number(rating) : 0,
       watched: false,
     });
@@ -61,90 +62,64 @@ function AddMovie() {
       <h1>Add a Movie</h1>
 
       <form onSubmit={handleSubmit} noValidate>
-        <div>
-          <label htmlFor="title">Title</label>
-          <input
-            id="title"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            required
-            aria-invalid={Boolean(errors.title)}
-            aria-describedby={errors.title ? "title-error" : undefined}
-          />
-          {errors.title && (
-            <p id="title-error" role="alert">
-              {errors.title}
-            </p>
-          )}
-        </div>
+        <TextField
+          id="title"
+          label="Title"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          error={errors.title}
+          required
+        />
 
-        <div>
-          <label htmlFor="year">Year</label>
-          <input
-            id="year"
-            type="number"
-            min="1888"
-            max="2100"
-            value={year}
-            onChange={(event) => setYear(event.target.value)}
-            required
-            aria-invalid={Boolean(errors.year)}
-            aria-describedby={errors.year ? "year-error" : undefined}
-          />
-          {errors.year && (
-            <p id="year-error" role="alert">
-              {errors.year}
-            </p>
-          )}
-        </div>
+        <TextField
+          id="year"
+          label="Year"
+          type="number"
+          min="1888"
+          max="2100"
+          value={year}
+          onChange={(event) => setYear(event.target.value)}
+          error={errors.year}
+          required
+        />
 
-        <div>
-          <label htmlFor="genre">Genre</label>
-          <input
-            id="genre"
-            value={genre}
-            onChange={(event) => setGenre(event.target.value)}
-            required
-            aria-invalid={Boolean(errors.genre)}
-            aria-describedby={errors.genre ? "genre-error" : undefined}
-          />
-          {errors.genre && (
-            <p id="genre-error" role="alert">
-              {errors.genre}
-            </p>
-          )}
-        </div>
+        <TextField
+          id="genre"
+          label="Genre"
+          value={genre}
+          onChange={(event) => setGenre(event.target.value)}
+          error={errors.genre}
+          required
+        />
 
-        <div>
-          <label htmlFor="director">Director</label>
-          <input
-            id="director"
-            value={director}
-            onChange={(event) => setDirector(event.target.value)}
-          />
-        </div>
+        <TextField
+          id="director"
+          label="Director"
+          value={director}
+          onChange={(event) => setDirector(event.target.value)}
+        />
 
-        <div>
-          <label htmlFor="rating">Rating (0–10)</label>
-          <input
-            id="rating"
-            type="number"
-            min="0"
-            max="10"
-            step="0.1"
-            value={rating}
-            onChange={(event) => setRating(event.target.value)}
-            aria-invalid={Boolean(errors.rating)}
-            aria-describedby={errors.rating ? "rating-error" : undefined}
-          />
-          {errors.rating && (
-            <p id="rating-error" role="alert">
-              {errors.rating}
-            </p>
-          )}
-        </div>
+        <TextField
+          id="posterUrl"
+          label="Poster image path (optional)"
+          placeholder="images/snowpiercer.jpg"
+          value={posterUrl}
+          onChange={(event) => setPosterUrl(event.target.value)}
+        />
 
-        <button type="submit">Add Movie</button>
+        <TextField
+          id="rating"
+          label="Rating (0–10)"
+          type="number"
+          min="0"
+          max="10"
+          step="0.1"
+          value={rating}
+          onChange={(event) => setRating(event.target.value)}
+          error={errors.rating}
+        />
+
+        <AppButton type="submit">Add Movie</AppButton>
       </form>
     </div>
   );

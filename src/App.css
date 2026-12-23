@@ -102,6 +102,24 @@ h3 {
   background: #292929;
 }
 
+button.app-button--secondary {
+  background: #454545;
+}
+
+button.app-button--secondary:hover {
+  background: #555;
+}
+
+.movie-card-poster-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  padding: 1rem;
+  background: #292929;
+  color: #ccc;
+  text-align: center;
+}
+
 .movie-card h3,
 .movie-card p {
   margin: 0.4rem 0.75rem;
