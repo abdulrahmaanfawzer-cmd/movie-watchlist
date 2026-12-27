@@ -21,7 +21,7 @@ function MovieCard({ movie }: MovieCardProps) {
         </div>
       )}
 
-      <h3>{movie.title}</h3>
+      <h2>{movie.title}</h2>
       <p>{movie.year} · {movie.genre}</p>
       <p>Rating: {movie.rating}</p>
       <p>{movie.watched ? "Watched" : "Not watched yet"}</p>

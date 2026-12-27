@@ -128,13 +128,13 @@ button.app-button--secondary:hover {
   text-align: center;
 }
 
-.movie-card h3,
+.movie-card h2,
 .movie-card p {
   margin: 0.4rem 0.75rem;
   overflow-wrap: anywhere;
 }
 
-.movie-card h3 {
+.movie-card h2 {
   color: #fff;
   font-size: 1rem;
 }
